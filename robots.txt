@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://glans-rijk.nl/sitemap.xml
