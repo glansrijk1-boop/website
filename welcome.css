@@ -36,3 +36,10 @@
  #gr-welcome .gr-note { margin-top:9px; }
 }
 @media (prefers-reduced-motion:reduce) { #gr-welcome * { scroll-behavior:auto !important; transition:none !important; } }
+/* Keep the long Dutch company name together and preserve the whole team photo. */
+#gr-welcome .gr-title { font-size:clamp(28px,3.05vw,52px); hyphens:none; word-break:normal; overflow-wrap:normal; }
+#gr-welcome .gr-photo { height:auto; aspect-ratio:auto; max-height:none; object-fit:contain; }
+@media (max-width:760px) {
+ #gr-welcome .gr-title { font-size:clamp(23px,6.1vw,43px); }
+ #gr-welcome .gr-photo { height:auto; aspect-ratio:auto; }
+}
