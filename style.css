@@ -98,3 +98,9 @@ header .bar nav>a,header .bar .branch>button{width:100%;display:flex;justify-con
 .submenu a{padding:9px 10px}
 .menuline{flex-wrap:wrap}
 }
+
+/* 2027 homepage slogan and social contact. */
+html[lang=nl-NL] .intro .premium-slogan,html[lang=en-NL] .intro .premium-slogan{font-size:clamp(39px,4.55vw,72px);line-height:1.10;letter-spacing:-.035em}
+.intro .premium-slogan span{white-space:normal;display:inline-block;font-size:.81em;color:var(--blue);border-bottom:4px solid var(--sky);padding-bottom:4px}
+.gr-social{display:grid;gap:4px}.gr-instagram{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font:700 16px Nunito,sans-serif;width:fit-content}.gr-instagram-caption{font-size:14px;color:#49657e}.gr-instagram svg{width:21px;height:21px}
+@media(max-width:760px){html[lang=nl-NL] .intro .premium-slogan,html[lang=en-NL] .intro .premium-slogan{font-size:clamp(30px,8.5vw,52px)}.intro .premium-slogan span{font-size:.84em}.hero .photo img{object-position:right center}}

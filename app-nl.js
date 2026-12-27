@@ -191,3 +191,25 @@ $('sendQuote').onclick=async()=>{
   window.addEventListener('load', avoidFields);
   avoidFields();
 })();
+
+// Additional site-wide service links and social profile (no external embeds).
+(() => {
+ const additions = [{"name": "Magazijnschoonmaak", "url": "/magazijnschoonmaak.html", "group": 1}, {"name": "Short-stay & appartementenschoonmaak", "url": "/short-stay-schoonmaak.html", "group": 2}];
+ const menu = document.getElementById('serviceLinks');
+ const cards = document.getElementById('cards');
+ const link = (entry, card) => {const a=document.createElement('a');a.href=entry.url;a.textContent=entry.name;if(card)a.className='choice';return a;};
+ additions.forEach(entry => {
+   const menuGroup=menu?.children[entry.group];
+   if(menuGroup && !menuGroup.querySelector('a[href="'+entry.url+'"]'))menuGroup.append(link(entry,false));
+   const card=cards?.querySelectorAll('article')[entry.group];
+   if(card && !card.querySelector('a[href="'+entry.url+'"]')) card.insertBefore(link(entry,true),card.querySelector('button')||null);
+ });
+ const email=document.querySelector('footer a[href="mailto:info@glans-rijk.nl"]');
+ if(email && !email.parentElement.querySelector('.gr-instagram')) {
+   const a=document.createElement('a');a.className='gr-instagram';a.href='https://www.instagram.com/glansrijk.nl/';a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',"Volg ons op Instagram (@glansrijk.nl)");
+   const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');icon.innerHTML='<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/>';
+   a.append(icon,document.createTextNode('@glansrijk.nl'));
+   const caption=document.createElement('span');caption.className='gr-instagram-caption';caption.textContent="Volg ons op Instagram";
+   const wrapper=document.createElement('div');wrapper.className='gr-social';wrapper.append(a,caption);email.after(wrapper);
+ }
+})();
