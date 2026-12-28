@@ -2,11 +2,22 @@
   'use strict';
   const welcome = document.getElementById('gr-welcome');
   if (!welcome || typeof welcome.showModal !== 'function' || location.hash) return;
-  const storageKey = 'glansrijk-welcome-seen-v1';
-  // Fail open when local storage is unavailable or disabled. No tracking.
-  try { if (localStorage.getItem(storageKey) === '1') return; } catch (_) { return; }
+  // Every new visit, without interrupting navigation within the site.
+  const navigation = performance.getEntriesByType('navigation')[0];
+  if (navigation?.type === 'back_forward') return;
+  if (document.referrer) {
+    try {
+      const previous = new URL(document.referrer);
+      const current = new URL(location.href);
+      const host = url => url.hostname.replace(/^www\./, '');
+      const homes = new Set(['/', '/index.html', '/en/', '/en/index.html', '/nl/', '/nl/index.html']);
+      const language = path => path.startsWith('/en/') ? 'en' : 'nl';
+      const languageSwitch = homes.has(previous.pathname) && homes.has(current.pathname) &&
+        language(previous.pathname) !== language(current.pathname);
+      if (host(previous) === host(current) && !languageSwitch && navigation?.type !== 'reload') return;
+    } catch (_) { /* A missing referrer must not prevent a visit. */ }
+  }
   const finish = (services) => {
-    try { localStorage.setItem(storageKey, '1'); } catch (_) { /* site remains usable */ }
     if (welcome.open) welcome.close();
     const target = services ? document.getElementById('services') : document.querySelector('main');
     if (target) {
