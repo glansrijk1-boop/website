@@ -104,3 +104,5 @@ html[lang=nl-NL] .intro .premium-slogan,html[lang=en-NL] .intro .premium-slogan{
 .intro .premium-slogan span{white-space:normal;display:inline-block;font-size:.81em;color:var(--blue);border-bottom:4px solid var(--sky);padding-bottom:4px}
 .gr-social{display:grid;gap:4px}.gr-instagram{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font:700 16px Nunito,sans-serif;width:fit-content}.gr-instagram-caption{font-size:14px;color:#49657e}.gr-instagram svg{width:21px;height:21px}
 @media(max-width:760px){html[lang=nl-NL] .intro .premium-slogan,html[lang=en-NL] .intro .premium-slogan{font-size:clamp(30px,8.5vw,52px)}.intro .premium-slogan span{font-size:.84em}.hero .photo img{object-position:right center}}
+
+.foot .footer-quote-link{display:block;text-align:left;justify-self:start;padding:0;border:0;background:transparent;color:inherit;font:inherit;line-height:inherit;cursor:pointer}.foot .footer-quote-link:hover{color:#0074bb;text-decoration:underline}

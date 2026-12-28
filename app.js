@@ -10,43 +10,33 @@ const $=id=>document.getElementById(id), services=[
 ['Restaurants & dishwashing','Dishwashing during service, workstations, dining areas and closing cleans. We agree tasks and supervision in advance.','Dishwashing or cleaning, equipment and service hours'],
 ['Nightclubs after closing','Floors, ordinary waste, surfaces and washrooms after guests leave. Check the date for access after midnight.','Guest exit, reopening and access details'],
 ['Events & venues','Choose setup, washroom upkeep during the event or post-event cleaning and waste collection.','Event stages, area, guest count and handover time']]
+services.push(["Warehouse cleaning", "Warehouse and commercial building cleaning by agreement.", "Floor area, surfaces, working hours and access"],["Short-stay & apartment cleaning", "Cleaning and changeovers according to your schedule.", "Number of apartments, linen and changeover times"],["Evening & night cleaning", "Flexible cleaning outside operating hours.", "Location, preferred hours and access"])
 const cities='Amsterdam|Amstelveen|Zaandam|Haarlem|Hoofddorp|Schiphol|Almere|Utrecht|Rotterdam|The Hague (Den Haag)|Leiden|Eindhoven|Hilversum|Purmerend'.split('|')
 const buttons=['At home','At work','Hospitality & events'],group=[0,3,7,11]
-if($("rates"))$('rates').innerHTML=[['Weekly home clean','€36 / hour incl. VAT'],['Deep cleaning','From €249 incl. VAT'],['Move-out cleaning','From €299 incl. VAT'],['Office cleaning','From €36 / hour excl. VAT'],['Hospitality & events','Custom quote']].map(([s,v])=>'<div class="rate"><span>'+s+'</span><b>'+v+'</b></div>').join('')
+if($("rates"))$('rates').innerHTML='<div class="rate"><span>Your requirements</span><b>Tailored quote</b></div><div class="rate"><span>Your schedule</span><b>Flexible service</b></div><div class="rate"><span>Clarity in advance</span><b>No obligation</b></div>'
 if($("cities"))$('cities').innerHTML=cities.map((city,i)=>'<button data-open="location" data-city="'+i+'">'+city+'</button>').join('')
 const opts=arr=>arr.map(t=>'<option>'+t+'</option>').join('')
 $('service').innerHTML=opts(services.map(s=>s[0]));$('city').innerHTML='<option value="">Choose location</option>'+opts([...cities,'Other location'])
 const pageChoice=document.querySelector('.banner button[data-open]')?.dataset.open; if(pageChoice){if(pageChoice==='urgent')$('kind').selectedIndex=2;else{$('service').selectedIndex=Number(pageChoice);$('kind').selectedIndex=[1,2,10].includes(Number(pageChoice))?1:0}}
 const index=()=>$('service').selectedIndex,kind=()=>$('kind').selectedIndex
-const sizes=['Up to 40','41–60','61–80','81–100','101–130','131–160','Over 160'].map(s=>s+' m²'),fmt=n=>'€'+n.toFixed(2),field=(name,label,list)=>'<label>'+label+'<select id="'+name+'">'+opts(list)+'</select></label>'
+const sizes=['Up to 40','41–60','61–80','81–100','101–130','131–160','Over 160'].map(s=>s+' m²'),field=(name,label,list)=>'<label>'+label+'<select id="'+name+'">'+opts(list)+'</select></label>'
 function render(){
  const i=index(),k=kind();$('description').textContent=services[i][1];$('notesLabel').textContent=services[i][2]
  let html=''
  if(i===0||i===3)html=(k===0&&i===0?field('frequency','How often?',['Weekly','Every two weeks','Monthly']):'')+'<label>Cleaner-hours per visit<input type="number" id="hours" step=".5" min="'+(i===0?3:1)+'" max="200" required value="3"></label>'
- if(i===1||i===2)html=field('size','Home size',sizes)+'<label><input type="checkbox" id="oven"> Add oven cleaning (+€35)</label><label><input type="checkbox" id="fridge"> Add fridge cleaning (+€25)</label>'
- if(i<3)html+='<label><input type="checkbox" id="urgent"> Within 24 hours (+25% if accepted)</label>'
+ if(i===1||i===2)html=field('size','Home size',sizes)+'<label><input type="checkbox" id="oven"> Add oven cleaning</label><label><input type="checkbox" id="fridge"> Add fridge cleaning</label>'
+ if(i<3)html+='<label><input type="checkbox" id="urgent"> Within 24 hours</label>'
+ if(i!==1&&i!==2)html+="<label>Floor area in m² (optional)<input id=\"area\" type=\"number\" min=\"1\" max=\"1000000\" placeholder=\"e.g. 100\"></label>"
  $('options').innerHTML=html;price()
 }
-function price(){
- const i=index(),k=kind(),h=Number($('hours')?.value),r=$('size')?.selectedIndex
- let n,caption='We’ll check the scope, deadline and travel time before quoting.',title='Custom quote'
- if(i===0)n=h*(k?42:[36,38,40][$('frequency').selectedIndex])
- if((i===1||i===2)&&r<6)n=(i===1?[249,299,359,449,549,699]:[299,349,419,499,649,799])[r]+35*$('oven').checked+25*$('fridge').checked
- if(i===3)n=h*(k?42:36)
- if(n&&i<3){title=(i?'From ':'Estimate ')+fmt(n*($('urgent').checked?1.25:1));caption='Per visit, including VAT. '+(i?'Subject to property condition.':'Three cleaner-hours minimum.')}
- if(i===3&&n){title='From '+fmt(n*1.21);caption=fmt(n)+' + '+fmt(n*.21)+' VAT (21%) per visit. Ask about contracts over 40 hours per month.'}
- if(i===4)title='From €85 per visit excl. VAT'
- if(i===5)title='Shops from €37 / hour, showrooms from €38 / hour excl. VAT'
- if($('hours')&&!$('hours').validity.valid){title='Check your hours';caption='Enter '+(i?1:3)+' to 200 hours in half-hour steps.'}
- $('estimate').innerHTML='<strong>'+title+'</strong> '+caption
-}
+function price(){ $('estimate').innerHTML='<strong>Tailored quote</strong> We will prepare a no-obligation proposal after reviewing your request.' }
 function step(n){
  $('requestedArea').hidden=!$('city').value
  $('requestedArea').textContent=$('city').value+' · Change in the next step'
  for(let i=1;i<=3;i++)$('step'+i).hidden=n!==i
  $('title').textContent=['','Plan your clean','Check availability','Review request'][n];$('modal').scrollTop=0
 }
-function brief(){return [$('service').value,$('kind').value,...Array.from($('options').querySelectorAll('input,select')).map(el=>el.type==='checkbox'?(el.checked?el.parentElement.textContent:''):el.value+(el.id==='hours'?' cleaner-hours':'')),$('estimate').innerText].filter(Boolean).join(' · ')}
+function brief(){return [$('service').value,$('kind').value,...Array.from($('options').querySelectorAll('input,select')).map(el=>el.type==='checkbox'?(el.checked?el.parentElement.textContent:''):el.value+(el.id==='hours'?' cleaner-hours':el.id==='area'&&el.value?' m²':'')),$('estimate').innerText].filter(Boolean).join(' · ')}
 document.querySelectorAll('[data-open]').forEach(el=>el.onclick=()=>{
  const a=el.dataset.open
  if(a==='location'||a==='other')$('city').selectedIndex=a==='other'?15:1+Number(el.dataset.city)
@@ -66,7 +56,7 @@ $('form').onsubmit=e=>{
  e.preventDefault();if(!$('step1').hidden)return $('next').click()
  if(!$('step3').hidden||!$('form').reportValidity())return
  if($('end').value<=$('start').value){$('end').setCustomValidity('Choose a time after access begins.');return $('end').reportValidity()}
- const body=['Hello Glansrijk,','Please check availability for the following request.',brief(),$('city').value+' '+$('postcode').value.toUpperCase(),'Access: '+$('start').value.replace('T',' '),'Finish by: '+$('end').value.replace('T',' '),$('notes').value,$('customer').value,$('quoteEmail').value].join('\n')
+ const body=['Hello Glansrijk,','Please check availability for the following request.',brief(),$('city').value+' '+$('postcode').value.toUpperCase(),'Access: '+$('start').value.replace('T',' '),'Finish by: '+$('end').value.replace('T',' '),$('notes').value,$('customer').value,$('quoteEmail').value,$('quotePhone')?.value?"Phone: "+$('quotePhone').value:''].filter(Boolean).join('\n')
  $('quoteStatus').textContent='';$('sendQuote').hidden=$('edit').hidden=$('mail').hidden=false;$('summary').textContent=body;$('mail').href='mailto:info@glans-rijk.nl?subject='+encodeURIComponent('Cleaning request — '+$('service').value)+'&body='+encodeURIComponent(body);$('copy').textContent='Copy details';step(3)
 }
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('summary').textContent);$('copy').textContent='Copied'}catch{getSelection().selectAllChildren($('summary'));$('copy').textContent='Select and copy'}}
